@@ -1,0 +1,31 @@
+<html>
+    <head>
+        <title>Domain Registar</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!--HEADER-->
+        <h1>Domain Lookup</h1>
+        <div>
+            <input type="text" name="domain_name" id="domain_name">
+            <button onclick="checkAvailability()">Check</button>
+        </div>
+        <table style="display: none;" id="availability_table"> <!--display: table;-->
+            <tr>
+                <th>Domain Name</th>
+                <th>Availability</th>
+                <th>Registry ToS</th>
+                <th></th>
+            </tr>
+            <tr>
+                <td>pizza.po</td>
+                <td>Available</td>
+                <td>ToS</td>
+                <td>
+                    <button>Get It Now</button>
+                </td>
+            </tr>
+        </table>
+        <script src="/script.js"></script>
+    </body>
+</html>

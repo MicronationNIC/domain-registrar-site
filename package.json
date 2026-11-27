@@ -1,0 +1,28 @@
+{
+  "name": "domain-registrar-site",
+  "version": "0.0.0",
+  "description": "A site for domain registrar",
+  "keywords": [
+    "registrar"
+  ],
+  "license": "ISC",
+  "author": "Luna Solar de la Fuente",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --inspect server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.7.1",
+    "bcrypt": "^6.0.0",
+    "cookie-session": "^2.1.1",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "fs": "^0.0.1-security",
+    "https": "^1.0.0",
+    "js-yaml": "^5.5.0",
+    "node-cron": "^4.6.0",
+    "pg": "^8.23.1"
+  }
+}

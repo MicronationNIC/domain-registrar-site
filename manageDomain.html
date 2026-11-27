@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+    <head>
+        <title>Manage Domain: <!--DOMAIN_NAME--></title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body onload="updateManageDomainsPage()">
+        <!--HEADER-->
+        <aside>
+            <ul id="select_domain_menu_list">
+                <a href="/manageDomain?domain_name=NAME">NAME</a>
+            </ul>
+        </aside>
+        <main>
+            <h1>Domain Name: <span id="domain_name_txt"></span></h1>
+            <h1>DNS Records:</h1>
+            <table id="records_table">
+                <tr>
+                    <th>TYPE</th>
+                    <th>NAME</th>
+                    <th>TTL</th>
+                    <th>DATA</th>
+                    <th>EDIT</th>
+                    <th>DELETE</th>
+                </tr>
+                <!--tr-->
+                <tr><td colspan="6"><button onclick="createRecordRow();" id="createRecordButton">Create Record</button></td></tr>
+            </table>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
