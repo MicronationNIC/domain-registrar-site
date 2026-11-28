@@ -345,8 +345,17 @@ app.get('/createAccount', async (req, res) => {
 app.post('/createAccount', async (req, res) => {
     let username = req.body.username;
     let password = req.body.password;
+    let plen = password.length
     password = await bcrypt.hash(password, 12);
     let uid = undefined;
+    
+    if (req.body.tos_agree !== 'on') {
+        return res.status(400).send('You must agree to the terms of service.');
+    }
+    
+    if (username.length === 0 || plen < 8) {
+        return res.status(422).send('You must pick a username and a password, and your password must be at least 8 characters.');
+    }
     
     try {
         let query_res = await client.query(
@@ -853,6 +862,10 @@ app.delete('/manageDomains/deleteRecord', async (req, res) => {
     
     res.status(fetch_res.status).json(await fetch_res.json());
 });
+
+app.get('/tos', (req, res) => {
+    res.sendFile(path.resolve(maindir + 'tos.md'));
+})
 
 app.get('/setlang/:lang', (req, res) => {
     let langs = req.params.lang.split(';');
