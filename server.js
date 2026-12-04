@@ -11,6 +11,7 @@ const cron = require('node-cron');
 const yaml = require('js-yaml');
 const { domainToASCII } = require('node:url');
 const path = require('node:path');
+const maxmind = require('maxmind');
 const protocol = process.env.PROTOCOL || 'https';
 const maindir = process.env.MAINDIR || '/etc/registrar/';
 if (!['https', 'http'].includes(protocol)) {
@@ -333,6 +334,29 @@ app.use(sessionMiddleware);
 //app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Sanctions check
+app.set('trust proxy', parseInt(process.env.TRUST_PROXY) || false);
+var maxmind_lookup;
+(async () => {if (process.env.IP_LOCATION_FILE) maxmind_lookup = await maxmind.open(process.env.IP_LOCATION_FILE)})();
+const SANCTIONED_REGIONS = process.env.SANCTIONED_REGIONS ? process.env.SANCTIONED_REGIONS.split(';') : [];
+
+app.use((req, res, next) => {
+    if (process.env.SANCTIONED_REGIONS && maxmind_lookup !== undefined && req.path !== '/tos') {
+        let ip_addr = req.ip;
+        if (maxmind.validate(ip_addr)) {
+            let country = maxmind_lookup.get(ip_addr)?.country?.iso_code;
+            ip_addr = undefined;
+            if (SANCTIONED_REGIONS.includes(country)) {
+                return res.status(451).send(`We have detected (based on your IP) that you are in ${country}, which is sanctioned. Unfortunately, we cannot serve you this service. See our terms of service <a href="/tos">here</a>.`);
+            }
+            country = undefined;
+        }
+        ip_addr = undefined;
+    }
+    
+    next();
+});
 
 app.get('/', async (req, res) => {
     res.status(200).send(await loadWebpage('index.html', req, {}));
