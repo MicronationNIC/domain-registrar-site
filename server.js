@@ -518,7 +518,8 @@ app.get('/checkDomainAvailability', async (req, res) => {
     while (domain_name.endsWith('.')) {
         domain_name = domain_name.slice(0,-1);
     }
-    let tld = domain_name.includes('.') ? domain_name.substring(domain_name.indexOf('.') + 1) : '.';
+    let domain_name_ascii = validateDomain(domain_name);
+    let tld = domain_name_ascii.includes('.') ? domain_name_ascii.substring(domain_name_ascii.indexOf('.') + 1) : '.';
     // Identify the registry
     let registry = registryTLDdb[tld];
     if (registry === undefined) {
@@ -567,7 +568,9 @@ app.post('/registerDomain', async (req, res) => {
     while (domain_name.endsWith('.')) {
         domain_name.slice(0,-1);
     }
-    let tld = domain_name.includes('.') ? domain_name.substring(domain_name.indexOf('.') + 1) : '.';
+    
+    let domain_name_ascii = validateDomain(domain_name);
+    let tld = domain_name_ascii.includes('.') ? domain_name_ascii.substring(domain_name_ascii.indexOf('.') + 1) : '.';
     
     // Identify the registry
     let registry = registryTLDdb[tld];
