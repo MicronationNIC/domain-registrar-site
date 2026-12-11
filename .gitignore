@@ -1,5 +1,4 @@
 cfg
 .env
 node_modules
-public.key
-private.key
+keys

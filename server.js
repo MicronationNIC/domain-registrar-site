@@ -887,9 +887,14 @@ app.delete('/manageDomains/deleteRecord', async (req, res) => {
     res.status(fetch_res.status).json(await fetch_res.json());
 });
 
+app.get('/source-code', (req, res) => {
+    if (process.env.SOURCE_CODE) return res.redirect(process.env.SOURCE_CODE);
+    return res.status(404).send('Error 404: Not Found');
+});
+
 app.get('/tos', (req, res) => {
     res.sendFile(path.resolve(maindir + 'tos.md'));
-})
+});
 
 app.get('/setlang/:lang', (req, res) => {
     let langs = req.params.lang.split(';');

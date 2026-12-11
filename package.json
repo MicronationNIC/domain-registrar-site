@@ -11,7 +11,8 @@
   "main": "server.js",
   "scripts": {
     "test": "node --inspect server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "keygen": "node keygen.mts"
   },
   "dependencies": {
     "@noble/post-quantum": "^0.7.1",
