@@ -566,7 +566,7 @@ app.post('/registerDomain', async (req, res) => {
     }
     
     while (domain_name.endsWith('.')) {
-        domain_name.slice(0,-1);
+        domain_name = domain_name.slice(0,-1);
     }
     
     let domain_name_ascii = validateDomain(domain_name);
